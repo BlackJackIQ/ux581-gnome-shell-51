@@ -1,0 +1,15 @@
+{
+  "uuid": "ux581-updater@local",
+  "name": "UX581GV: Автообновление системы",
+  "description": "Фоновое обновление (pacman, AUR, -O3/BOLT, Arknights RU) и проверка ядра/NVIDIA/Proton после входа в GNOME с постоянным уведомлением в шторке",
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.ux581-updater",
+  "version-name": "1"
+}

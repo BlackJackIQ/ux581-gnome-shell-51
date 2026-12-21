@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ux581-updater" path="/org/gnome/shell/extensions/ux581-updater/">
+    <key name="auto-run-on-login" type="b">
+      <default>true</default>
+      <summary>Run background update once after login</summary>
+    </key>
+    <key name="mode" type="s">
+      <default>'auto'</default>
+      <summary>Update mode: auto (install in background) or check (notify only)</summary>
+    </key>
+    <key name="include-aur" type="b">
+      <default>true</default>
+      <summary>Include AUR updates via paru</summary>
+    </key>
+    <key name="notify-when-empty" type="b">
+      <default>false</default>
+      <summary>Show notification even when system is already up to date</summary>
+    </key>
+    <key name="startup-delay-sec" type="i">
+      <default>30</default>
+      <summary>Delay after GNOME login in seconds before checking updates</summary>
+    </key>
+  </schema>
+</schemalist>

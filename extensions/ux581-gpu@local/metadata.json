@@ -1,0 +1,10 @@
+{
+  "uuid": "ux581-gpu@local",
+  "name": "UX581GV: Видеокарта (RTX 2060 / UHD 630)",
+  "description": "Телеметрия и профиль андервольта/разгона NVIDIA RTX 2060 Mobile (NVML), мониторинг Intel UHD 630 и контроль защитных флагов питания GPU.",
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "version-name": "1"
+}

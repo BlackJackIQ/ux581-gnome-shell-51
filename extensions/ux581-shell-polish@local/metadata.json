@@ -1,0 +1,11 @@
+{
+  "uuid": "ux581-shell-polish@local",
+  "name": "UX581GV: Оболочка и приложения",
+  "description": "Шторка 2×2, чистка суффикса (США), сохранение скриншотов в Pictures/Screenshots, автосинк ярлыков и иконок Steam и инспектор среды.",
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.ux581-shell-polish",
+  "version-name": "2"
+}

@@ -1,0 +1,11 @@
+{
+  "uuid": "ux581-audio@local",
+  "name": "UX581GV: Аудио DSP",
+  "description": "4-каскадная студийная цепочка PipeWire LV2 для динамиков UX581GV, авто-байпас наушников 3.5 мм и тонкая подстройка EQ, де-эссера, стерео и лимитера.",
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.ux581-audio",
+  "version-name": "1"
+}

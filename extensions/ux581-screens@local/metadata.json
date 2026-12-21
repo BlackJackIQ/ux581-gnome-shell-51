@@ -1,0 +1,11 @@
+{
+  "uuid": "ux581-screens@local",
+  "name": "UX581GV: Экраны, Swap и OLED",
+  "description": "Обмен окнами между экранами, переключение режимов ScreenPad Plus и автофикс яркости OLED",
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.ux581-screens",
+  "version-name": "1"
+}

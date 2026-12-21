@@ -1,0 +1,4 @@
+**/gschemas.compiled
+*.log
+*.tmp
+.DS_Store

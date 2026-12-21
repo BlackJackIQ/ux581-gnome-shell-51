@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ux581-shell-polish" path="/org/gnome/shell/extensions/ux581-shell-polish/">
+    <key name="clean-layout-names" type="b">
+      <default>true</default>
+      <summary>Strip region suffixes like (USA) in keyboard layout OSD and menu</summary>
+    </key>
+    <key name="english-screenshots-dir" type="b">
+      <default>true</default>
+      <summary>Save GNOME screenshots into Pictures/Screenshots instead of localized folder</summary>
+    </key>
+    <key name="hide-a11y-icon" type="b">
+      <default>true</default>
+      <summary>Hide the Accessibility (human) icon in the top bar even when text scaling is active</summary>
+    </key>
+    <key name="auto-sync-steam-apps" type="b">
+      <default>true</default>
+      <summary>Automatically sync Steam game launchers and squircle icons when manifests change</summary>
+    </key>
+    <key name="qs-filter-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Quick Settings tile filtering and ordering</summary>
+    </key>
+    <key name="qs-show-wifi" type="b"><default>true</default></key>
+    <key name="qs-show-bluetooth" type="b"><default>true</default></key>
+    <key name="qs-show-keyboard" type="b"><default>true</default></key>
+    <key name="qs-show-power" type="b"><default>true</default></key>
+    <key name="qs-show-dark-style" type="b"><default>false</default></key>
+    <key name="qs-show-night-light" type="b"><default>false</default></key>
+    <key name="qs-show-airplane" type="b"><default>false</default></key>
+    <key name="qs-show-dnd" type="b"><default>false</default></key>
+    <key name="qs-show-others" type="b">
+      <default>false</default>
+      <summary>Keep unlisted Quick Settings tiles (VPN, Wired, etc.) visible</summary>
+    </key>
+  </schema>
+</schemalist>

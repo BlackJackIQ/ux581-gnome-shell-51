@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ux581-screens" path="/org/gnome/shell/extensions/ux581-screens/">
+    <key name="auto-fix-oled" type="b">
+      <default>true</default>
+      <summary>Automatically restore OLED backlight after sleep, unlock, or display wake</summary>
+    </key>
+    <key name="screenpad-brightness" type="i">
+      <default>70</default>
+      <summary>Default ScreenPad Plus brightness percentage when enabled</summary>
+    </key>
+    <key name="show-notifications" type="b">
+      <default>true</default>
+      <summary>Show transient OSD notifications with Yaru sound on screen actions</summary>
+    </key>
+  </schema>
+</schemalist>

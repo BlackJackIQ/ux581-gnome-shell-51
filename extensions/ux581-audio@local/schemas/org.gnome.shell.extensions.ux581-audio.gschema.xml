@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ux581-audio" path="/org/gnome/shell/extensions/ux581-audio/">
+    <key name="auto-audio-dsp-jack" type="b">
+      <default>true</default>
+      <summary>Automatically bypass PipeWire speaker DSP when 3.5mm headphones are plugged in</summary>
+    </key>
+  </schema>
+</schemalist>

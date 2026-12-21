@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ux581-cpu" path="/org/gnome/shell/extensions/ux581-cpu/">
+    <key name="sync-fans-with-profile" type="b">
+      <default>true</default>
+      <summary>Automatically sync ASUS WMI fan PWM mode with GNOME power profile</summary>
+    </key>
+  </schema>
+</schemalist>

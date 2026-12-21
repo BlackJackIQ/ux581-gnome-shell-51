@@ -1,0 +1,11 @@
+{
+  "uuid": "ux581-cpu@local",
+  "name": "UX581GV: Процессор и кулеры",
+  "description": "Управление лимитами мощности CPU RAPL (PL1/PL2), андервольтом intel-undervolt, HWP Dynamic Boost, синхронизацией вентиляторов и статус батареи (UPower).",
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.ux581-cpu",
+  "version-name": "1"
+}

@@ -1,0 +1,10 @@
+{
+  "uuid": "ux581-system@local",
+  "name": "UX581GV: Система, память и сеть",
+  "description": "Инспектор и управление системными твиками Arch Linux: Quad9 DoT, BBR+FQ, Wi-Fi AX200, zram0, THP, NVMe, paccache и journald.",
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "version-name": "1"
+}
