@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-extensions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gjs (SpiderMonkey)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gjs
+      - name: Validate install.sh and metadata.json
+        run: |
+          bash -n install.sh
+          python3 - <<'PY'
+          import json, pathlib
+          metas = sorted(pathlib.Path("extensions").glob("*/metadata.json"))
+          assert len(metas) == 7, f"expected 7 extensions, got {len(metas)}"
+          for p in metas:
+              d = json.loads(p.read_text(encoding="utf-8"))
+              assert d.get("uuid") == p.parent.name, f"uuid mismatch in {p}"
+              assert "51" in d.get("shell-version", []), f"missing GNOME 51 target in {p}"
+          print(f"metadata.json OK ({len(metas)}/7)")
+          PY
+      - name: Parse all extension JS files as strict ESM via SpiderMonkey gjs
+        run: |
+          gjs -c '
+          const { Gio } = imports.gi;
+          const root = Gio.File.new_for_path("extensions");
+          let checked = 0;
+          function walk(dir) {
+            const en = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
+            let info;
+            while ((info = en.next_file(null)) !== null) {
+              const child = dir.get_child(info.get_name());
+              if (info.get_file_type() === Gio.FileType.DIRECTORY) {
+                walk(child);
+              } else if (info.get_name().endsWith(".js")) {
+                const [, bytes] = child.load_contents(null);
+                const src = new TextDecoder("utf-8").decode(bytes);
+                Reflect.parse(src, { target: "module", source: child.get_path() });
+                checked++;
+              }
+            }
+          }
+          walk(root);
+          print(`SpiderMonkey ESM Reflect.parse OK: ${checked} JS files`);
+          if (checked < 7) throw new Error("Too few JS files parsed");
+          '

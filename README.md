@@ -1,6 +1,10 @@
 # ux581-gnome-shell-51
 
-Seven modular **GNOME Shell 51 (Wayland, strict ESM)** extensions and a 4-stage transparent **PipeWire LV2 speaker DSP chain** built for **ASUS ZenBook Pro Duo UX581GV**.
+[![CI](https://github.com/BlackJackIQ/ux581-gnome-shell-51/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackJackIQ/ux581-gnome-shell-51/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/BlackJackIQ/ux581-gnome-shell-51)](https://github.com/BlackJackIQ/ux581-gnome-shell-51/releases)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
+Seven modular **GNOME Shell 51 (Wayland, strict ESM)** extensions and a 4-stage transparent **PipeWire LV2 speaker DSP chain** built for **ASUS ZenBook Pro Duo UX581GV**. See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Extensions (`extensions/`)
 
