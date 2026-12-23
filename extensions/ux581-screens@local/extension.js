@@ -289,6 +289,8 @@ export default class Ux581ScreensExtension extends Extension {
     }
 
     SwapScreens() {
+        if (Main.sessionMode.isLocked)
+            return 'locked';
         if (global.display.get_n_monitors() < 2)
             return 'single-monitor';
 
@@ -318,17 +320,6 @@ export default class Ux581ScreensExtension extends Extension {
                 }
                 if ('tiledRect' in w) w.tiledRect = null;
 
-                const r = w.get_frame_rect();
-                const nw = Math.min(r.width, dstArea.width);
-                const nh = Math.min(r.height, dstArea.height);
-                const rx = Math.max(0, r.x - srcArea.x);
-                const ry = Math.max(0, r.y - srcArea.y);
-                const nx = dstArea.x + Math.min(rx, Math.max(0, dstArea.width - nw));
-                const ny = dstArea.y + Math.min(ry, Math.max(0, dstArea.height - nh));
-
-                w.move_to_monitor(dst);
-                w.move_resize_frame(false, nx, ny, nw, nh);
-
                 const isAlive = win => {
                     try {
                         return global.display.list_all_windows().includes(win);
@@ -336,21 +327,39 @@ export default class Ux581ScreensExtension extends Extension {
                         return false;
                     }
                 };
+                const place = () => {
+                    if (!isAlive(w)) return;
+                    const r = w.get_frame_rect();
+                    const nw = Math.min(r.width, dstArea.width);
+                    const nh = Math.min(r.height, dstArea.height);
+                    const rx = Math.max(0, r.x - srcArea.x);
+                    const ry = Math.max(0, r.y - srcArea.y);
+                    const nx = dstArea.x + Math.min(rx, Math.max(0, dstArea.width - nw));
+                    const ny = dstArea.y + Math.min(ry, Math.max(0, dstArea.height - nh));
+
+                    w.move_to_monitor(dst);
+                    w.move_resize_frame(false, nx, ny, nw, nh);
+                };
+                // Wayland-клиент подтверждает выход из maximize/fullscreen не сразу: до этого
+                // get_frame_rect() отдаёт размер во весь экран и он стал бы «обычным»
+                if (wasFull || wasMax || wasFlags) this._delay(150, place);
+                else place();
+
                 if (wasFull) {
-                    this._delay(100, () => {
+                    this._delay(300, () => {
                         if (!isAlive(w)) return;
                         w.move_to_monitor(dst);
                         w.make_fullscreen();
                     });
                 } else if (wasMax) {
-                    this._delay(100, () => {
+                    this._delay(300, () => {
                         if (!isAlive(w)) return;
                         w.move_to_monitor(dst);
                         if (w.maximize.length === 0) w.maximize();
                         else w.maximize(Meta.MaximizeFlags.BOTH);
                     });
                 } else if (wasFlags && typeof w.set_maximize_flags === 'function') {
-                    this._delay(100, () => {
+                    this._delay(300, () => {
                         if (!isAlive(w)) return;
                         w.move_to_monitor(dst);
                         w.set_maximize_flags(wasFlags);

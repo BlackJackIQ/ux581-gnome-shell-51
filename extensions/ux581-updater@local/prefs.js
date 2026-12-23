@@ -165,6 +165,7 @@ export default class Ux581UpdaterPreferences extends ExtensionPreferences {
                     else if (st === 'busy') rowNow.subtitle = 'Уже выполняется другой процесс обновления';
                     else if (st === 'up_to_date') rowNow.subtitle = 'Система уже актуальна';
                     else if (st === 'offline') rowNow.subtitle = 'Нет подключения к сети';
+                    else if (st === 'interrupted') rowNow.subtitle = 'Прервано до завершения — запустите ещё раз';
                     else if (st === 'error') rowNow.subtitle = 'Ошибка — подробности в логе';
                     rowLog.subtitle = GLib.markup_escape_text(logSummaryText(), -1);
                     btnLog.sensitive = GLib.file_test(LOG_PATH, GLib.FileTest.EXISTS);

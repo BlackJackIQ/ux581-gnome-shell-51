@@ -3,6 +3,14 @@
 All notable changes to `ux581-gnome-shell-51` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 2026-12-23
+
+### Fixed
+- `ux581-audio`: DSP bypass caused by headphones is lifted after the lock screen; a periodic refresh no longer overwrites values being edited in preferences.
+- `ux581-gpu`: preferences say so when the driver does not support the power limit.
+- `ux581-screens`: windows leaving maximized or fullscreen state keep their real size when moved between displays; swapping is disabled on the lock screen.
+- `ux581-updater`: the worker runs in its own background scope and an interrupted run is not shown as a failed update.
+
 ## [51.2] - 2026-12-21
 
 ### Added

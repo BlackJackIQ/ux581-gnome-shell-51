@@ -211,7 +211,8 @@ export default class Ux581GpuPreferences extends ExtensionPreferences {
         const applyProfile = (en, core, mem, maxc, tdp) => {
             runAsync(['sudo', '-n', SYS_CTL, 'set-gpu-oc', en ? '1' : '0', String(core), String(mem), String(maxc), String(tdp)], cancellable, (ok, _o, err) => {
                 if (closed) return;
-                toast(ok ? (en ? `RTX 2060: ${tdp} Вт · +${core} / +${mem} / ${maxc} МГц` : 'RTX 2060 сброшена на сток') : `Ошибка GPU: ${err}`);
+                const tdpText = err.includes('WARN power limit') ? 'лимит Вт драйвером не поддерживается' : `${tdp} Вт`;
+                toast(ok ? (en ? `RTX 2060: ${tdpText} · +${core} / +${mem} / ${maxc} МГц` : 'RTX 2060 сброшена на сток') : `Ошибка GPU: ${err}`);
                 refresh(true);
             });
         };

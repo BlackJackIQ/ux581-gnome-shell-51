@@ -2,6 +2,10 @@
   "uuid": "ux581-screens@local",
   "name": "UX581GV: Экраны, Swap и OLED",
   "description": "Обмен окнами между экранами, переключение режимов ScreenPad Plus и автофикс яркости OLED",
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
   "shell-version": [
     "51",
     "52"

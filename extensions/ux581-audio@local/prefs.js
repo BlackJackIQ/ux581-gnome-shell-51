@@ -144,7 +144,7 @@ export default class Ux581AudioPreferences extends ExtensionPreferences {
         grpDyn.add(rowSave);
         page.add(grpDyn);
 
-        const refresh = () => {
+        const refresh = (syncInputs = false) => {
             if (closed) return;
             runAsync([DSP_BIN, 'get-params'], cancellable, (ok, out) => {
                 if (closed) return;
@@ -159,29 +159,31 @@ export default class Ux581AudioPreferences extends ExtensionPreferences {
                         ? GLib.markup_escape_text(`Встроенное аудио (${d.default_sink}) — корректно`, -1)
                         : GLib.markup_escape_text(`Сейчас выбрано: ${d.default_sink} (для чистого OSD лучше Встроенное аудио)`, -1);
                     btnFixSink.visible = !d.sink_ok;
-                    const p = d.params ?? {};
-                    spHpf.value = p.hpf_freq ?? 90;
-                    spLow.value = p.low_gain ?? 1.8;
-                    spBox.value = p.box_gain ?? -1.5;
-                    spCone.value = p.cone_gain ?? -2.4;
-                    spAir.value = p.air_gain ?? -1.5;
-                    swDeess.active = Boolean(p.deess_enabled);
-                    spDeessTh.value = p.deess_thresh ?? 0.028;
-                    swStereo.active = Boolean(p.stereo_enabled);
-                    spSlev.value = p.stereo_slev ?? 1.12;
-                    swLim.active = Boolean(p.lim_enabled);
-                    spLimGin.value = p.lim_gin ?? 1.00;
-                    spResample.value = p.resample_quality ?? 10;
+                    if (syncInputs) {
+                        const p = d.params ?? {};
+                        spHpf.value = p.hpf_freq ?? 90;
+                        spLow.value = p.low_gain ?? 1.8;
+                        spBox.value = p.box_gain ?? -1.5;
+                        spCone.value = p.cone_gain ?? -2.4;
+                        spAir.value = p.air_gain ?? -1.5;
+                        swDeess.active = Boolean(p.deess_enabled);
+                        spDeessTh.value = p.deess_thresh ?? 0.028;
+                        swStereo.active = Boolean(p.stereo_enabled);
+                        spSlev.value = p.stereo_slev ?? 1.12;
+                        swLim.active = Boolean(p.lim_enabled);
+                        spLimGin.value = p.lim_gin ?? 1.00;
+                        spResample.value = p.resample_quality ?? 10;
+                    }
                 } catch (_e) {}
             });
         };
 
         const pendingTimers = new Set();
-        const delayedRefresh = (ms = 500) => {
+        const delayedRefresh = (ms = 500, syncInputs = false) => {
             if (closed) return;
             const tid = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
                 pendingTimers.delete(tid);
-                if (!closed) refresh();
+                if (!closed) refresh(syncInputs);
                 return GLib.SOURCE_REMOVE;
             });
             pendingTimers.add(tid);
@@ -194,7 +196,7 @@ export default class Ux581AudioPreferences extends ExtensionPreferences {
             return false;
         });
 
-        btnRefresh.connect('clicked', refresh);
+        btnRefresh.connect('clicked', () => refresh(true));
         btnFixSink.connect('clicked', () => {
             runAsync(['pactl', 'set-default-sink', ANALOG_SINK], cancellable, ok => {
                 if (closed) return;
@@ -241,11 +243,11 @@ export default class Ux581AudioPreferences extends ExtensionPreferences {
             runAsync([DSP_BIN, 'set-params', payload], cancellable, (ok, _o, err) => {
                 if (closed) return;
                 toast(ok ? 'Параметры DSP сохранены и PipeWire перезапущен' : `Ошибка сохранения: ${err}`);
-                delayedRefresh(1200);
+                delayedRefresh(1200, ok);
             });
         });
 
-        refresh();
+        refresh(true);
         window.add(page);
     }
 }

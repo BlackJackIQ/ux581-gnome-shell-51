@@ -5,6 +5,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 
 const WORKER_BIN = GLib.build_filenamev([GLib.get_home_dir(), '.local', 'bin', 'ux581-auto-update']);
+// Отдельный scope: иначе сборка идёт в cgroup самого gnome-shell с весом session.slice и гибнет вместе с ним
+const WORKER_SCOPE = ['systemd-run', '--user', '--scope', '--quiet', '--collect', '--slice=background.slice'];
 const PROTON_BIN = GLib.build_filenamev([GLib.get_home_dir(), '.local', 'bin', 'ux581-proton']);
 const OPTIMIZE_BIN = '/usr/local/bin/ux581-optimize';
 const LOG_PATH = GLib.build_filenamev([GLib.get_home_dir(), '.cache', 'ux581-updater.log']);
@@ -153,7 +155,7 @@ export default class Ux581UpdaterExtension extends Extension {
         const aur = this._settings.get_boolean('include-aur') ? '1' : '0';
 
         try {
-            const argv = [WORKER_BIN, `--mode=${mode}`, `--aur=${aur}`];
+            const argv = [...WORKER_SCOPE, WORKER_BIN, `--mode=${mode}`, `--aur=${aur}`];
             if (manual) argv.push('--force');
             const proc = Gio.Subprocess.new(
                 argv,
@@ -163,6 +165,11 @@ export default class Ux581UpdaterExtension extends Extension {
                 this._running = false;
                 try {
                     const [, stdout] = p.communicate_utf8_finish(res);
+                    // Воркер убит сигналом (выключение, выход из сеанса): это не ошибка обновления
+                    if (p.get_if_signaled()) {
+                        this._emitFinished('interrupted', 0);
+                        return;
+                    }
                     const lines = (stdout ?? '').trim().split('\n').filter(Boolean);
                     const last = lines.length > 0 ? lines[lines.length - 1] : '{}';
                     const data = JSON.parse(last);

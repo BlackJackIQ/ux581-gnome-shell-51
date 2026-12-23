@@ -24,6 +24,8 @@ export default class Ux581AudioExtension extends Extension {
         this._pactlRetryId = 0;
         this._portCheckId = 0;
         this._lastPort = null;
+        // Переживает disable()/enable(): байпас из-за наушников включили мы, нам его и снимать
+        this._jackBypass = Boolean(this._jackBypass);
 
         this._dbus = Gio.DBusExportedObject.wrapJSObject(AUDIO_IFACE, this);
         this._dbus.export(Gio.DBus.session, '/org/ux581/Audio');
@@ -96,10 +98,13 @@ export default class Ux581AudioExtension extends Extension {
                     if (port && port !== this._lastPort) {
                         const firstRead = this._lastPort === null;
                         this._lastPort = port;
-                        if (port.includes('headphones'))
+                        if (port.includes('headphones')) {
+                            this._jackBypass = true;
                             this.SetAudioDsp(false);
-                        else if (!firstRead)
+                        } else if (!firstRead || this._jackBypass) {
+                            this._jackBypass = false;
                             this.SetAudioDsp(true);
+                        }
                     }
                 } catch (_e) {}
             });
