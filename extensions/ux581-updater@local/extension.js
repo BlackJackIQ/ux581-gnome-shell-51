@@ -88,7 +88,7 @@ export default class Ux581UpdaterExtension extends Extension {
         if (!this._source) {
             this._source = new MessageTray.Source({
                 title: 'Обновление системы',
-                iconName: 'software-update-available-symbolic',
+                icon: new Gio.FileIcon({file: this.dir.resolve_relative_path('icons/update-symbolic.svg')}),
             });
             this._sourceDestroyId = this._source.connect('destroy', () => {
                 this._source = null;
@@ -143,8 +143,9 @@ export default class Ux581UpdaterExtension extends Extension {
 
     _formatPackages(pkgs, limit = 8) {
         if (!Array.isArray(pkgs) || pkgs.length === 0) return '';
-        const shown = pkgs.slice(0, limit).join('\n');
-        return pkgs.length > limit ? `${shown}\n… и ещё ${pkgs.length - limit}` : shown;
+        // Баннер GNOME убирает переводы строк, поэтому перечисление через запятую
+        const shown = pkgs.slice(0, limit).join(', ');
+        return pkgs.length > limit ? `${shown} и ещё ${pkgs.length - limit}` : shown;
     }
 
     _runUpdate(manual) {
@@ -298,11 +299,14 @@ export default class Ux581UpdaterExtension extends Extension {
             this._emitFinished('busy', 0);
             return;
         } else if (status === 'error') {
-            const body = `Ошибка: ${d.error ?? 'неизвестная ошибка'}\n${this._formatPackages(d.packages, 4)}${pacnewNote}`.trim();
+            const reason = d.error ?? 'неизвестная ошибка';
+            // Пакеты встали, не удался только один из шагов после них
+            const partial = d.partial === true && count > 0;
+            const list = count > 0 ? `\n\nОбновлено: ${this._formatPackages(d.packages, 4)}.` : '';
             this._notifyPersistent(
-                'Ошибка автообновления системы',
-                body,
-                MessageTray.Urgency.CRITICAL,
+                partial ? `Обновлено пакетов: ${count}, но не всё удалось` : 'Ошибка автообновления системы',
+                `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.${list}${pacnewNote}`,
+                partial ? MessageTray.Urgency.NORMAL : MessageTray.Urgency.CRITICAL,
                 [['Открыть лог', openLog], ['Починить в терминале', openTermUpdate]]
             );
         } else if (status === 'up_to_date' && d.deferred === 'gaming') {
