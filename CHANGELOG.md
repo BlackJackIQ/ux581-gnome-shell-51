@@ -6,7 +6,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased] - 2026-12-24
 
 ### Changed
-- `ux581-updater`: package lists are separated by commas because the banner drops line breaks.
 
 ### Fixed
 - `ux581-updater`: a run that installed the packages but failed a later step says so instead of reporting a failed update.
