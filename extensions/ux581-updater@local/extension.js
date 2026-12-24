@@ -88,7 +88,7 @@ export default class Ux581UpdaterExtension extends Extension {
         if (!this._source) {
             this._source = new MessageTray.Source({
                 title: 'Обновление системы',
-                icon: new Gio.FileIcon({file: this.dir.resolve_relative_path('icons/update-symbolic.svg')}),
+                iconName: 'software-update-available-symbolic',
             });
             this._sourceDestroyId = this._source.connect('destroy', () => {
                 this._source = null;
