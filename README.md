@@ -37,7 +37,6 @@ Then log out and back in (Wayland) and enable desired extensions via `gnome-exte
 
 ## Related Repositories
 
-- [`BlackJackIQ/ux581-rs`](https://github.com/BlackJackIQ/ux581-rs) — Rust backend (`ux581-sys-ctl`, `ux581-audio-dsp`, `ux581-auto-update`, `ux581-health`) powering these extensions.
 - [`BlackJackIQ/ux581-linux-stack`](https://github.com/BlackJackIQ/ux581-linux-stack) — Custom Linux 7.4+ kernel, trimmed native `systemd 262.3`, and PGO+BOLT userspace stack.
 
 ## License
